@@ -1,0 +1,47 @@
+/**
+ * 根 TypeScript 配置文件。
+ *
+ * 功能:
+ * 这是一个 "解决方案" 风格的 tsconfig.json 文件。在现代 TypeScript 项目中，
+ * 不同的代码可能需要不同的编译配置（例如，运行在 Node.js 环境中的 Vite 配置文件
+ * 和运行在浏览器环境中的 Vue 应用代码）。
+ *
+ * 这个根配置文件本身不包含任何编译选项，它的主要作用是通过 `references` 属性，
+ * 将项目中的多个 TypeScript 子项目（或说编译单元）关联起来。
+ *
+ * 技术栈:
+ * - TypeScript Project References: 这是 TypeScript 的一个高级功能，
+ *   它允许将一个大的项目分割成多个小的、可以独立编译的部分。这样做可以
+ *   提高编译速度，并更好地组织代码。
+ */
+{
+  /**
+   * "files" 数组通常用于指定要编译的文件列表。
+   * 在这里它被设置为空数组，因为实际要编译的文件由被引用的子项目来定义。
+   */
+  "files": [],
+
+  /**
+   * "references" 数组是项目引用的核心。
+   * 数组中的每个对象都指向一个包含 `tsconfig.json` 文件的子目录。
+   * 当我们运行 `tsc --build` (就像 `npm run type-check` 脚本那样) 时，
+   * TypeScript 会智能地根据这些引用来构建整个项目。
+   */
+  "references": [
+    {
+      /**
+       * 指向 `tsconfig.node.json`。
+       * 这个配置文件专门用于编译那些将在 Node.js 环境中运行的代码，
+       * 比如 `vite.config.ts` 本身。
+       */
+      "path": "./tsconfig.node.json"
+    },
+    {
+      /**
+       * 指向 `tsconfig.app.json`。
+       * 这个配置文件用于编译将在浏览器环境中运行的 Vue 应用源代码（即 `src` 目录下的代码）。
+       */
+      "path": "./tsconfig.app.json"
+    }
+  ]
+}

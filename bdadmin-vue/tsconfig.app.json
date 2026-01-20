@@ -1,0 +1,52 @@
+/**
+ * TypeScript 配置文件 - 用于 Vue 应用代码 (浏览器环境)。
+ *
+ * 功能:
+ * 这个配置文件专门为 `src` 目录下的、将在浏览器中运行的 Vue 应用源代码提供编译选项。
+ * 它继承了针对 DOM 环境优化的基础配置，并定义了应用代码的路径别名等。
+ */
+{
+  /**
+   * "extends" 属性继承自 `@vue/tsconfig/tsconfig.dom.json`。
+   * 这是 Vue 官方提供的专门用于浏览器（DOM）环境的 TypeScript 基础配置。
+   * 它包含了一些适用于 Vue 项目的推荐设置，例如 `isolatedModules` 和对 JSX 的支持等。
+   */
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+
+  /**
+   * "include" 数组指定了哪些文件或目录应该被这个配置所包含。
+   */
+  "include": [
+    "env.d.ts", // 环境声明文件，用于 TypeScript 识别 Vite 注入的环境变量等。
+    "src/**/*", // 包含 `src` 目录下的所有文件。
+    "src/**/*.vue" // 明确包含 `src` 目录下的所有 `.vue` 文件，确保 `vue-tsc` 能正确处理它们。
+  ],
+
+  /**
+   * "exclude" 数组指定了哪些文件或目录应该被排除在编译之外。
+   */
+  "exclude": [
+    "src/**/__tests__/*" // 排除所有测试目录下的文件，因为测试文件通常有自己的编译配置。
+  ],
+
+  /**
+   * "compilerOptions" 是 TypeScript 编译器的核心配置。
+   */
+  "compilerOptions": {
+    /**
+     * 指定增量编译信息文件的存储位置，用于加快后续编译速度。
+     */
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+
+    /**
+     * "paths" 属性用于告诉 TypeScript 编译器如何解析路径别名。
+     * 这与 `vite.config.ts` 中的 `resolve.alias` 配置是相对应的。
+     * Vite 的别名配置是为了让 Vite 在构建时能找到模块，而这里的 `paths` 配置是
+     * 为了让 TypeScript 编译器和 VS Code 等编辑器在类型检查和代码提示时能理解 `@/` 这样的别名。
+     */
+    "paths": {
+      // 定义 `@/*` 这样的路径应该被解析为 `./src/*`。
+      "@/*": ["./src/*"]
+    }
+  }
+}

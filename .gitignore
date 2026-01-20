@@ -1,0 +1,24 @@
+# --- IDEA 配置文件 (不需要上传) ---
+.idea/
+*.iml
+*.iws
+
+# --- Java 后端忽略文件 ---
+BackEndAdmin/target/
+BackEndAdmin/mvnw
+BackEndAdmin/mvnw.cmd
+BackEndAdmin/.mvn/
+*.class
+*.log
+*.jar
+# 如果你的图片上传目录也在项目里，记得忽略
+BackEndAdmin/uploads/
+
+# --- Vue 前端忽略文件 (这个如果不加，上传会非常慢！) ---
+bdadmin-vue/node_modules/
+bdadmin-vue/dist/
+bdadmin-vue/npm-debug.log*
+bdadmin-vue/.env.local
+
+# --- Mac 系统垃圾文件 ---
+.DS_Store

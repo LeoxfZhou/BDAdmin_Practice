@@ -1,0 +1,163 @@
+/**
+ * 文件作用:
+ * 定义应用的全局样式和布局样式。
+ *
+ * 技术栈:
+ * - Less: 一种 CSS 预处理器，支持变量、嵌套、混合等特性。
+ *
+ * 目录:
+ * 1. 全局重置 (Global Reset)
+ * 2. 顶部 Header 样式
+ * 3. 左侧 Sidebar 样式
+ * 4. 主内容区 Content 样式
+ * 5. 底部 Footer 样式
+ */
+
+// 导入变量文件，这样就可以在下面使用 @head, @pdm--sidebar-width 等变量。
+@import url(var.less);
+
+/* --- 1. 全局重置 --- */
+// 清除所有元素的默认内外边距，这是一个常见的样式重置实践。
+* {
+  margin: 0;
+  padding: 0;
+}
+
+// 去除链接的下划线。
+a {
+  text-decoration: none;
+}
+
+// 修正 Element Plus 弹窗出现时 body 的样式问题。
+body {
+  overflow-y: auto !important;
+  padding-right: 0 !important;
+}
+
+
+/* --- 2. 顶部 Header 样式 --- */
+.header {
+  width: 100%;
+  height: @header--height; // 使用变量
+  padding: 0 20px;
+  position: fixed; // 固定在顶部
+  z-index: 1010;   // 较高的层级，确保在最上层
+  left: 0;
+  top: 0;
+  background: @head; // 使用变量
+}
+
+.header-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+}
+
+.header-title {
+  color: @headtitle;
+  font-size: @header--title-size;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.header-rinfo {
+  color: #ffffff;
+  a {
+    cursor: pointer;
+    color: #ffffff;
+  }
+  .header-exit {
+    margin-left: 20px;
+  }
+}
+
+
+/* --- 3. 左侧 Sidebar 样式 --- */
+.pdm-sidebar {
+  position: fixed;
+  top: @header--height; // 从 Header 下方开始
+  left: 0;
+  bottom: 0;
+  z-index: 1000;
+  width: @pdm--sidebar-width;
+  overflow: hidden;
+
+  // 暗色主题样式
+  &--dark {
+    background-color: @sidebar--background-color-dark;
+
+    .pdm-sidebar__menu.el-menu {
+      background-color: @sidebar--background-color-dark;
+      border-right: 0; // 去掉 el-menu 的右边框
+
+      .el-menu-item,
+      .el-sub-menu > .el-submenu__title {
+        color: @sidebar--color-text-dark;
+        &:hover {
+          background-color: mix(#fff, @sidebar--background-color-dark, 5.5%);
+        }
+      }
+
+      .el-menu-item.is-active {
+        color: @sidebar--color-text-active-dark;
+        background-color: @primary-color; // 激活时使用主题色
+      }
+    }
+  }
+
+  // 菜单内部滚动条
+  &__inner {
+    height: 100%;
+    overflow-y: auto;
+  }
+}
+
+// 统一设置菜单项的字体大小和加粗
+.el-sub-menu__title, .el-menu-item {
+  font-size: @sidebar--menu--title-size;
+  font-weight: bold;
+}
+
+
+/* --- 4. 主内容区 Content 样式 --- */
+.pdm-content__wrapper {
+  // 使用 margin-left 和 margin-top 为 Header 和 Sidebar 留出空间
+  margin-left: @pdm--sidebar-width;
+  margin-top: @header--height;
+  // 使用 min-height，由 JS 动态计算，确保 Footer 粘性布局
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column; // 使得内部的 main 和 footer 可以垂直排列
+}
+
+.pdm-content {
+  padding: 15px;
+  background: #f5f5f5;
+  flex: 1; // 核心：占据所有剩余空间，将 Footer 推到底部
+  display: flex;
+  flex-direction: column;
+
+  .el-card {
+    flex: 1; // 让卡片也占满 .pdm-content 的所有剩余空间
+    display: flex;
+    flex-direction: column;
+    .el-card__body {
+      flex: 1;
+      overflow-y: auto; // 如果卡片内容过多，在卡片内部出现滚动条
+    }
+  }
+}
+
+
+/* --- 5. 底部 Footer 样式 --- */
+.el-footer {
+  padding: 0; // 去除 el-footer 的默认内边距
+  height: auto; // 高度由其内容 (Footer.vue) 决定
+  background: #f5f5f5; // 和内容区背景色保持一致
+}

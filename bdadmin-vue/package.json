@@ -1,0 +1,76 @@
+{
+  // 项目名称
+  "name": "bdadmin-vue",
+  // 项目版本号
+  "version": "0.0.0",
+  // 如果设置为 true，npm 会拒绝发布它，这是一个防止私有项目被意外发布的安全措施。
+  "private": true,
+  // "type": "module" 表示项目中的 .js 文件默认被当作 ES 模块处理。这是现代前端项目的标准配置。
+  "type": "module",
+  // "engines" 字段指定了项目运行所需的 Node.js 版本范围。
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+
+  /**
+   * "scripts" 字段定义了一系列可以通过 `npm run <script-name>` 执行的命令脚本。
+   */
+  "scripts": {
+    // `npm run dev`: 启动 Vite 开发服务器，用于本地开发。
+    "dev": "vite",
+    // `npm run build`: 构建生产版本的应用。它会并行执行 `type-check` 和 `build-only`。
+    "build": "run-p type-check \"build-only {@}\" --",
+    // `npm run preview`: 在本地启动一个静态服务器，预览生产构建后的产物。
+    "preview": "vite preview",
+    // `npm run build-only`: 只执行 Vite 的构建命令，不进行类型检查。
+    "build-only": "vite build",
+    // `npm run type-check`: 使用 vue-tsc 对整个项目进行 TypeScript 类型检查。
+    "type-check": "vue-tsc --build"
+  },
+
+  /**
+   * "dependencies" 字段列出了项目在生产环境中需要的依赖包。
+   * 这些是应用运行所必需的库。
+   */
+  "dependencies": {
+    // Element Plus 图标库，提供了丰富的 SVG 图标组件。
+    "@element-plus/icons-vue": "^2.3.2",
+    // 一个基于 Promise 的 HTTP 客户端，用于浏览器和 Node.js，是前端发送网络请求最常用的库。
+    "axios": "^1.13.2",
+    // 一个流行的基于 Vue 3 的桌面端组件库。
+    "element-plus": "^2.13.0",
+    // 一个 CSS 预处理器，为 CSS 增加了变量、嵌套、混合等编程特性。
+    "less": "^4.5.1",
+    // Vue 官方推荐的状态管理库，用于在组件之间共享状态。
+    "pinia": "^3.0.4",
+    // Vue.js 框架的核心库。
+    "vue": "^3.5.26",
+    // Vue 官方的路由管理器，用于实现单页面应用中的页面导航。
+    "vue-router": "^4.6.4"
+  },
+
+  /**
+   * "devDependencies" 字段列出了项目在开发环境中需要的依赖包。
+   * 这些包只在开发和构建过程中使用，不会被打包到最终的生产代码中。
+   */
+  "devDependencies": {
+    // 为 Node.js 24 环境提供推荐的 TypeScript 配置。
+    "@tsconfig/node24": "^24.0.3",
+    // Node.js 的 TypeScript 类型定义文件，让 TypeScript 能够理解 Node.js 的 API。
+    "@types/node": "^24.10.4",
+    // Vite 的 Vue 插件，前面在 vite.config.ts 中已经见过。
+    "@vitejs/plugin-vue": "^6.0.3",
+    // Vue 项目推荐的 TypeScript 基础配置。
+    "@vue/tsconfig": "^0.8.1",
+    // 一个可以并行或串行执行多个 npm 脚本的工具。
+    "npm-run-all2": "^8.0.4",
+    // TypeScript 编译器。
+    "typescript": "~5.9.3",
+    // Vite 构建工具的核心包。
+    "vite": "^7.3.0",
+    // Vite 的 Vue 开发者工具插件。
+    "vite-plugin-vue-devtools": "^8.0.5",
+    // 用于在命令行中对 .vue 文件进行 TypeScript 类型检查的工具。
+    "vue-tsc": "^3.2.1"
+  }
+}

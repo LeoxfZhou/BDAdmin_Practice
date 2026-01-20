@@ -1,0 +1,67 @@
+/**
+ * TypeScript 配置文件 - 用于 Node.js 环境。
+ *
+ * 功能:
+ * 这个配置文件专门为那些将在 Node.js 环境中执行的文件提供编译选项，
+ * 例如 Vite 的配置文件 (`vite.config.ts`)、测试工具的配置文件等。
+ * 这些文件的编译目标和模块解析策略与浏览器端的应用代码不同。
+ */
+{
+  /**
+   * "extends" 属性用于继承另一个 tsconfig.json 文件的配置。
+   * `@tsconfig/node24/tsconfig.json` 是一个社区维护的基础配置包，
+   * 它为 Node.js 24 环境提供了一套推荐的、合理的 TypeScript 编译选项。
+   */
+  "extends": "@tsconfig/node24/tsconfig.json",
+
+  /**
+   * "include" 数组指定了哪些文件应该被这个配置所包含。
+   * 这里使用通配符 `*` 来匹配各种配置文件，例如 `vite.config.ts`, `vite.config.js` 等。
+   */
+  "include": [
+    "vite.config.*",
+    "vitest.config.*",
+    "cypress.config.*",
+    "nightwatch.conf.*",
+    "playwright.config.*",
+    "eslint.config.*"
+  ],
+
+  /**
+   * "compilerOptions" 是 TypeScript 编译器的核心配置。
+   * 这里的选项会覆盖或补充 `extends` 中继承的配置。
+   */
+  "compilerOptions": {
+    /**
+     * "noEmit": true
+     * 表示 TypeScript 编译器只进行类型检查，而不会生成任何 JavaScript 输出文件。
+     * 这是因为像 Vite 这样的工具会自己处理代码的转换和打包，我们只需要 TypeScript 来保证类型安全。
+     */
+    "noEmit": true,
+    /**
+     * "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
+     * 指定了增量编译信息文件的存储位置。当启用增量编译时，TypeScript 会存储
+     * 上次编译的状态，以便在下次编译时只重新编译发生变化的文件，从而加快编译速度。
+     */
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+
+    /**
+     * "module": "ESNext"
+     * 指定生成的 JavaScript 代码使用的模块系统。`ESNext` 表示使用最新版本的 ECMAScript 模块规范。
+     * 这与项目 `package.json` 中的 `"type": "module"` 设置相匹配。
+     */
+    "module": "ESNext",
+    /**
+     * "moduleResolution": "Bundler"
+     * 这是 TypeScript 5.0 引入的新选项，专门用于模拟现代打包工具（如 Vite, Webpack）的模块解析策略。
+     * 它能更好地处理条件导出（Conditional Exports）等现代 Node.js 包的特性。
+     */
+    "moduleResolution": "Bundler",
+    /**
+     * "types": ["node"]
+     * 指定需要包含的额外类型定义。`"node"` 表示需要加载 Node.js 的内置模块
+     * （如 `fs`, `path`, `url`）的类型声明，这样在 `.ts` 文件中就可以获得对这些模块的类型提示和检查。
+     */
+    "types": ["node"]
+  }
+}
