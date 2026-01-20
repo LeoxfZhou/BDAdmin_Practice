@@ -1,0 +1,110 @@
+# Spring Boot 应用的核心配置文件 (YAML 格式)
+# YAML (YAML Ain't Markup Language) 是一种数据序列化语言，以其简洁和可读性著称。
+# Spring Boot 使用它来配置应用的各种行为。
+
+# 服务器相关配置
+server:
+  # Servlet 容器配置
+  servlet:
+    # 应用的上下文路径 (Context Path)。
+    # 所有接口的 URL 都会在这个路径之下。例如，/admin/login 会变成 /bdadmin/admin/login。
+    context-path: /bdadmin
+  # 服务器监听的端口号
+  port: 8080
+
+# Spring 框架相关配置
+spring:
+  # 应用名称
+  application:
+    name: BackEndAdmin
+  # 数据源 (DataSource) 配置，用于连接数据库
+  datasource:
+    # 数据库驱动类的全限定名
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # JDBC 连接 URL。
+    # 格式: jdbc:mysql://<主机>:<端口>/<数据库名>?<参数>
+    # characterEncoding=UTF-8: 确保数据传输使用 UTF-8 编码，避免中文乱码。
+    # serverTimezone=GMT: 指定服务器时区，避免因时区问题导致的错误。
+    url: jdbc:mysql://localhost:3307/bdadmin?characterEncoding=UTF-8&serverTimezone=GMT
+    # 数据库用户名
+    username: root
+    # 数据库密码
+    password: Your_Password
+    # 指定使用的数据源类型。这里使用了阿里巴巴的 Druid 数据源。
+    # Druid 是一个功能强大的数据库连接池，提供监控、防 SQL 注入等功能。
+    type: com.alibaba.druid.pool.DruidDataSource
+    # Druid 连接池的详细配置
+    druid:
+      initial-size: 3       # 初始化时建立物理连接的个数
+      min-idle: 3           # 最小连接池数量
+      max-active: 10        # 最大连接池数量
+      max-wait: 60000       # 获取连接时最大等待时间，单位毫秒
+      validation-query: SELECT 1 # 用来检测连接是否有效的 SQL
+      test-on-borrow: true  # 申请连接时执行 validationQuery 检测连接是否有效
+      test-while-idle: true # 建议配置为 true，不影响性能，并且保证安全性
+      test-on-return: false # 归还连接时执行 validationQuery 检测，会影响性能
+
+# Springdoc-openapi (Swagger 3) 相关配置
+springdoc:
+  # Swagger UI 的配置
+  swagger-ui:
+    # Swagger UI 页面的访问路径
+    path: /swagger-ui.html
+    # 标签排序方式 (按字母顺序)
+    tags-sorter: alpha
+    # 接口操作排序方式 (按字母顺序)
+    operations-sorter: alpha
+  # OpenAPI 规范 JSON 文件的访问路径
+  api-docs:
+    path: /v3/api-docs
+  # 分组配置
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**' # 匹配所有路径
+      # 指定要扫描生成文档的 Controller 包路径
+      packages-to-scan: com.BackEndAdmin.controller
+
+# Knife4j (Swagger 增强 UI) 的配置
+knife4j:
+  # 是否启用 Knife4j
+  enable: true
+  # 个性化设置
+  setting:
+    language: zh_cn # 界面语言设置为中文
+    swagger-model-name: 实体类列表 # 模型(Model)部分的标题
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    # 开启数据库字段的下划线命名 (e.g., user_name) 到 Java 实体类属性的驼峰命名 (e.g., userName) 的自动映射。
+    map-underscore-to-camel-case: true
+    # 将 MyBatis 执行的 SQL 打印到标准输出（控制台），方便开发调试。
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  # 为实体类所在的包设置一个别名。这样在 XML Mapper 文件中就可以直接使用类名，而不用写完整的包路径。
+  type-aliases-package: com.BackEndAdmin.entity
+
+# Sa-Token 权限认证框架配置
+sa-token:
+  # Token 的名称，会用在 Cookie 和 Header 中。
+  token-name: satoken
+  # Token 的有效期（单位：秒）。默认 30 天。-1 代表永久有效。
+  timeout: 2592000
+  # Token 最低活跃频率（单位：秒）。如果 Token 超过此时间没有访问系统就会被冻结。-1 代表不限制。
+  active-timeout: -1
+  # 是否允许同一账号多地同时登录。true=允许；false=新登录会挤掉旧登录。
+  is-concurrent: true
+  # 在多人登录同一账号时，是否共用一个 Token。true=共用；false=每次登录都创建新 Token。
+  is-share: true
+  # 生成的 Token 的风格。uuid 是一种常见的选择。
+  token-style: uuid
+  # 是否在控制台输出 Sa-Token 的操作日志。
+  is-log: true
+
+# 自定义的文件上传配置
+file:
+  # 文件上传后存储在服务器上的物理路径。
+  # 注意：这个路径需要根据实际部署环境进行修改。
+  upload-dir: /Users/leozhou/Downloads/bdadmin_upload/
+  # 浏览器访问上传文件的 URL 前缀。
+  # 结合 FileConfig.java 中的配置，访问 http://.../bdadmin/profile/文件名 即可获取文件。
+  access-path: /profile/
