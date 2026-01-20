@@ -22,3 +22,4 @@ bdadmin-vue/.env.local
 
 # --- Mac 系统垃圾文件 ---
 .DS_Store
+BackEndAdmin/src/main/resources/application.yml
